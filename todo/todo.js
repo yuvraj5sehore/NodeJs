@@ -1,3 +1,5 @@
+// from web development section 19 
+
 const fs = require('fs');
 const filePath = "./tasks.json";
 
@@ -18,19 +20,24 @@ const saveTasks = (tasks) =>{
 
 const addTask = (task) =>{
     const tasks = loadTasks()
-    tasks.push({task})
-    saveTasks(tasks)
-    console.log("Task added")
+    tasks.push({ task });
+    saveTasks(tasks);
+    console.log("Task added", task);
 }
+
+const listTasks = () =>{
+    const tasks = loadTasks()
+    tasks.forEach((task, index) => console.log(`${index + 1} - ${task.task}`));
+};
 
 const command = process.argv[2];
 const argument = process.argv[3];
 
-if(command === 'add'){
+if(command === "add"){
     addTask()
-}else if(command === 'list'){
+}else if(command === "list"){
     listTasks()
-}else if(command === 'remove'){
+}else if(command === "remove"){
     removeTask(parseInt(argument))
 }else[
     console.log('command not found')
